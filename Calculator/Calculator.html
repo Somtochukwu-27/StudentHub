@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+</head>
+<body>
+
+<style>
+    body{
+        border: 5px solid;
+        padding: 30px;
+        margin-inline: 300px;
+        border-image: linear-gradient(to left, aqua, purple)1;  
+        height: fit-content;
+        width: fit-content;
+    }
+    h1{
+        place-self: center;
+        color: rgb(5, 227, 227);
+    }
+    h1::after{
+        content: "  Calculator";
+        color: rgb(208, 4, 208);
+    }
+
+    #name {
+        font-family: cursive;
+        padding: 10px;
+        border: 1.5px solid;
+        font-size: 13px;
+        border-radius: 50px;
+        color: purple;
+        border-image: linear-gradient(to left, aqua, purple)1;
+        margin-bottom: 20px;
+        margin-top: 10px;
+    }
+    #name:focus{
+        outline: none;
+    }
+    #submit{
+        background-color: aqua;
+        border: 1.2px solid black;
+        padding-inline: 19px;
+        padding-block: 5px;
+        font-size: 12px;
+    }
+    #username{
+        place-self: center;
+    }
+    #response{
+        font-family: cursive;
+        font-size: 20px;
+        font-weight: bold;
+        color: blue;
+        margin-bottom: 15px;
+        place-self: center;
+    }
+
+    label{
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 23px;
+        margin-right: 15px;
+    }
+    label::after{
+        content: " :";
+    }
+    #display{
+        width: 400px;
+        height: 50px;
+        font-size: 20px;
+    }
+    .buttons{
+        display: flex;
+        flex-direction: column;        
+        gap: 50px;
+        place-content: center;
+        margin-top: 40px;
+    }
+    .buttons div{
+        gap: 20px;
+        display: flex;
+        place-self: center;        
+    }
+    .buttons div button{
+        font-size: 30px;
+        font-family: cursive;
+        font-weight: bold;
+        width: 85px;
+        height: 80px;
+        place-self: center;
+        background-color: blue;
+        color: whitesmoke;
+        border: none;
+        box-shadow: 4px 4px 4px black;
+    }
+ 
+</style>
+
+    
+  <h1>Scientific</h1>
+    <div id="username">
+        <input type="text" id="name" required placeholder="Enter your username">
+        <button id="submit">Submit</button>
+    </div>
+    <div id="response"></div>
+
+  <label for="display">Expression</label>
+  <input id="display" type="text" placeholder="Try: sin(30) + 4 * 2">
+
+  <p id="result" aria-live="polite"></p>
+
+  <div class="buttons">
+    <div>
+        <button type="button" data-value="7">7</button>
+        <button type="button" data-value="8">8</button>
+        <button type="button" data-value="9">9</button>
+        <button type="button" data-value="/">÷</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="4">4</button>
+        <button type="button" data-value="5">5</button>
+        <button type="button" data-value="6">6</button>
+        <button type="button" data-value="*">×</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="1">1</button>
+        <button type="button" data-value="2">2</button>
+        <button type="button" data-value="3">3</button>
+        <button type="button" data-value="-">−</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="0">0</button>
+        <button type="button" data-value=".">.</button>
+        <button type="button" data-value="(">(</button>
+        <button type="button" data-value=")">)</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="+">+</button>
+        <button type="button" data-value="^">^</button>
+        <button type="button" data-value="pi">π</button>
+        <button type="button" data-value="e">e</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="sin(">sin</button>
+        <button type="button" data-value="cos(">cos</button>
+        <button type="button" data-value="tan(">tan</button>
+        <button type="button" data-value="sqrt(">√</button>
+    </div>
+
+    <div>
+        <button type="button" data-value="log(">log</button>
+        <button type="button" data-value="ln(">ln</button>
+        <button type="button" data-value="abs(">abs</button>
+        <button type="button" data-value="!">!</button>
+    </div>
+
+    <div>
+        <button type="button" id="clear">Clear</button>
+        <button type="button" id="backspace">⌫</button>
+        <button type="button" id="calculate">=</button>
+    </div>
+  </div>
+
+  <!-- Load the math library first, then your JavaScript file. -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
+  <script src="Calculator.js"></script>
+</body>
+</html>
